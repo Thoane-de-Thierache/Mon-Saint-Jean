@@ -4,6 +4,12 @@
 
 Un projet personnel de **Thoane**, né de la pratique de la composition au plomb. Un Saint Jean désigne aussi, en France, la trousse d'outils du typographe : composteur, typomètre, pince Bruxelles et autres instruments personnels.
 
+## Démarche du projet
+
+Je ne suis pas développeur de métier, mais typographe. Je conçois Mon Saint Jean à partir de mon expérience professionnelle et de mes besoins à l'atelier. Pour réaliser ce projet, je m'appuie sur ChatGPT, qui m'assiste dans l'écriture du code, les tests et l'évolution de l'application.
+
+Cette démarche est assumée et transparente. Mon souhait est de construire un outil libre, utile et enrichi par l'intelligence collective. **Toute volonté de contribution humaine est la bienvenue**, qu'il s'agisse de développement, de relecture du code, de correction des calculs, de documentation, de traduction ou simplement de retours d'expérience en atelier. Les typographes comme les développeurs ont toute leur place dans ce projet.
+
 ## Version 0.1.0 — prototype d'atelier
 
 - Le typomètre : conversions métriques, Didot, Pica historique, DTP/PostScript et pouces ; notation composée en cicéros ou picas.
@@ -15,7 +21,7 @@ L'application est une PWA en HTML, CSS et JavaScript, sans dépendance d'exécut
 
 ## Utilisation
 
-Le site peut être publié avec GitHub Pages (Settings → Pages → Deploy from a branch → main / (root)). Le lien attendu, après publication, est https://thoane-de-thierache.github.io/Mon-Saint-Jean/ .
+Mon Saint Jean est publié avec GitHub Pages : [ouvrir l’application](https://thoane-de-thierache.github.io/Mon-Saint-Jean/).
 
 Dans Chrome Android, utiliser le menu d'installation ou d'ajout à l'écran d'accueil. Sur iOS, utiliser Safari → Partager → Sur l'écran d'accueil.
 

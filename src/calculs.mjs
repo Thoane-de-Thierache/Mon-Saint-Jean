@@ -115,3 +115,19 @@ export function justify(target, occupied, gaps, increment) {
   return {blank:available, ideal:available / gaps, low:low * increment, high:(low + 1) * increment,
     lowCount:gaps - highCount, highCount, remainder:Math.max(0, available - steps * increment)};
 }
+
+// Répartit une longueur linéaire cumulée à justification et composition constantes.
+// Les colonnes de départ sont de même hauteur, hormis éventuellement la dernière.
+export function redistributeColumns(before, after, height, last = null) {
+  for (const n of [before, after]) {
+    if (!Number.isInteger(n) || n < 1 || n > 1000000) throw new Error('Le nombre de colonnes doit être un entier positif.');
+  }
+  ensureNonnegative(height, 'La hauteur de colonne');
+  if (last !== null) {
+    ensureNonnegative(last, 'La hauteur de la dernière colonne');
+    if (last > height) throw new Error('La dernière colonne ne peut pas dépasser une colonne pleine.');
+  }
+  const total = (before - 1) * height + (last ?? height);
+  if (!Number.isFinite(total) || total > 1e12) throw new Error('Longueur cumulée trop grande.');
+  return {total, height:total / after};
+}

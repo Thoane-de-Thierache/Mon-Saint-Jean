@@ -10,10 +10,10 @@ Je ne suis pas développeur de métier, mais typographe. Je conçois Mon Saint J
 
 Cette démarche est assumée et transparente. Mon souhait est de construire un outil libre, utile et enrichi par l'intelligence collective. **Toute volonté de contribution humaine est la bienvenue**, qu'il s'agisse de développement, de relecture du code, de correction des calculs, de documentation, de traduction ou simplement de retours d'expérience en atelier. Les typographes comme les développeurs ont toute leur place dans ce projet.
 
-## Version 0.1.0 — prototype d'atelier
+## Version 0.1.1 — prototype d'atelier
 
 - Le typomètre : conversions métriques, Didot, Pica historique, DTP/PostScript et pouces ; notation composée en cicéros ou picas.
-- La calculatrice : addition, soustraction, multiplication et division de mesures.
+- Sur un coin de feuille : addition, soustraction, multiplication et division de mesures ; répartition d’un texte entre un nombre différent de colonnes (à largeur et composition constantes).
 - La galée : hauteur de composition et nombre de lignes selon le corps et le blanc entre lignes.
 - Le composteur : blanc à répartir et répartition selon un pas de 1, ½ ou ¼ de point.
 

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-import {SYSTEMS, UNITS, unit, format, mixed, parseLength, parseNumber, count, fromMM, ensureNonnegative, arithmetic, galley, fitGalley, justify} from './calculs.mjs';
+import {SYSTEMS, UNITS, unit, format, mixed, parseLength, parseNumber, count, fromMM, ensureNonnegative, arithmetic, galley, fitGalley, justify, redistributeColumns} from './calculs.mjs';
 
 const $ = id => document.getElementById(id);
 const value = id => $(id).value;
@@ -81,6 +81,30 @@ function updateCalc() {
     resultPanel('calc-result','Résultat',as(mm,out),mixed(mm,out) || '',out === 'mm' ? [] : [['En millimètres',as(mm,'mm')]]);
   });
 }
+function updateCalcMode() {
+  const columns = document.querySelector('input[name=calc-mode]:checked').value === 'columns';
+  $('calc-measures').hidden = columns;
+  $('calc-columns').hidden = !columns;
+}
+for (const radio of document.querySelectorAll('input[name=calc-mode]')) {
+  radio.addEventListener('change', updateCalcMode);
+}
+updateCalcMode();
+function updateColumns() {
+  const u = value('col-unit');
+  keyboard('col-height',u); keyboard('col-last',u);
+  failSafe('col-error','col-result',() => {
+    const before = count(value('col-before')), after = count(value('col-after'));
+    $('col-last-label').hidden = before === 1;
+    const full = parseLength(value('col-height'),u);
+    const rawLast = value('col-last').trim();
+    const last = before > 1 && rawLast !== '' ? parseLength(rawLast,u) : null;
+    const r = redistributeColumns(before,after,full,last);
+    resultPanel('col-result','Hauteur moyenne par colonne',as(r.height,u),
+      format(after,0) + (after === 1 ? ' colonne' : ' colonnes') + ' à composer',
+      [['Longueur totale du texte',as(r.total,u)],['Équivalent en millimètres',as(r.height,'mm')],['En cicéros et points',mixed(r.height,'cc')]]);
+  });
+}
 function updateGalley() {
   const mode = document.querySelector('input[name=galley-mode]:checked').value;
   const byHeight = mode === 'height';
@@ -120,7 +144,7 @@ function updateJustify() {
     resultPanel('justify-result','Blanc moyen par espace',as(r.ideal,stepUnit),r.remainder > 1e-8 ? 'Un blanc résiduel demande un ajustement supplémentaire.' : 'Répartition théorique selon le pas sélectionné.',details);
   });
 }
-for (const [id, fn] of [['convert-form',updateConvert],['calc-form',updateCalc],['galley-form',updateGalley],['justify-form',updateJustify]]) {
+for (const [id, fn] of [['convert-form',updateConvert],['calc-form',updateCalc],['columns-form',updateColumns],['galley-form',updateGalley],['justify-form',updateJustify]]) {
   const form = $(id);
   form.addEventListener('submit',e=>e.preventDefault());
   form.addEventListener('input',fn);

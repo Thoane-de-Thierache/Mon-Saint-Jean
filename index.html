@@ -30,7 +30,7 @@
     <aside class="tools" aria-label="Outils">
       <nav class="tool-nav" aria-label="Choisir un outil">
         <a href="#typometre" data-tool="typometre" aria-current="page"><span class="nav-mark" aria-hidden="true">↔</span><span>Typomètre</span></a>
-        <a href="#calculatrice" data-tool="calculatrice"><span class="nav-mark" aria-hidden="true">±</span><span>Calculatrice</span></a>
+        <a href="#calculatrice" data-tool="calculatrice"><span class="nav-mark" aria-hidden="true">±</span><span>Coin de feuille</span></a>
         <a href="#galee" data-tool="galee"><span class="nav-mark" aria-hidden="true">≡</span><span>Galée</span></a>
         <a href="#composteur" data-tool="composteur"><span class="nav-mark" aria-hidden="true">↦</span><span>Composteur</span></a>
       </nav>
@@ -57,7 +57,14 @@
         </details>
       </section>
       <section id="calculatrice" class="tool-panel" hidden>
-        <header class="panel-header"><div><p class="eyebrow">Opérations</p><h1>La calculatrice</h1><p>Additionner ou soustraire des longueurs même si leurs unités diffèrent ; multiplier ou diviser par un nombre.</p></div></header>
+        <header class="panel-header"><div><p class="eyebrow">Opérations</p><h1>Sur un coin de feuille</h1><p>Calculs rapides de mesures et répartition de texte entre colonnes.</p></div></header>
+        <fieldset class="mode calc-switch"><legend>Choisir un calcul</legend>
+          <div class="mode-grid">
+            <label><input type="radio" name="calc-mode" value="measures" checked><span>Mesures</span></label>
+            <label><input type="radio" name="calc-mode" value="columns"><span>Colonnes</span></label>
+          </div>
+        </fieldset>
+        <div id="calc-measures">
         <form class="input-card" id="calc-form">
           <div class="fields two">
             <label for="calc-a">Première mesure<input id="calc-a" inputmode="decimal" value="10"></label>
@@ -80,6 +87,26 @@
           <p id="calc-error" class="error" role="status" hidden></p>
         </form>
         <div class="primary-result" id="calc-result" aria-live="polite"></div>
+        </div>
+        <div id="calc-columns" hidden>
+          <h2 class="tool-subhead">Répartition d’un texte en colonnes</h2>
+          <p class="tool-intro">Estimer la hauteur du texte dans chaque colonne lorsqu'on change le nombre de colonnes.</p>
+          <form id="columns-form" class="input-card">
+            <div class="fields two">
+              <label for="col-before">Colonnes de départ<input id="col-before" inputmode="numeric" value="3" autocomplete="off"></label>
+              <label for="col-after">Colonnes souhaitées<input id="col-after" inputmode="numeric" value="2" autocomplete="off"></label>
+            </div>
+            <div class="fields two">
+              <label for="col-height">Hauteur d’une colonne pleine<input id="col-height" inputmode="decimal" value="15" autocomplete="off"></label>
+              <label for="col-unit">Unité des longueurs<select id="col-unit" data-units data-default="cm"></select></label>
+            </div>
+            <label id="col-last-label" for="col-last">Hauteur de la dernière colonne (facultatif)<input id="col-last" inputmode="decimal" placeholder="Identique aux autres" autocomplete="off"></label>
+            <p class="hint">Les colonnes initiales sont supposées pleines, sauf la dernière si vous indiquez sa hauteur. Largeur de colonne, corps et interlignage supposés inchangés.</p>
+            <p class="error" id="col-error" role="status" hidden></p>
+          </form>
+          <div class="primary-result" id="col-result" aria-live="polite"></div>
+          <details class="reference"><summary>Formule et limites</summary><p>Longueur cumulée = hauteur d'une colonne pleine × nombre de colonnes (ou somme des hauteurs si la dernière est plus courte). Hauteur moyenne cible = longueur cumulée ÷ nombre de colonnes souhaitées. Ce calcul est une estimation géométrique : la composition réelle et la répartition des lignes peuvent légèrement varier.</p></details>
+        </div>
       </section>
       <section id="galee" class="tool-panel" hidden>
         <header class="panel-header"><div><p class="eyebrow">Composition verticale</p><h1>La galée</h1><p>Calculer la hauteur d'une composition ou le nombre de lignes qu'elle peut contenir.</p></div></header>
@@ -128,7 +155,7 @@
       <noscript><p class="error">Activez JavaScript dans votre navigateur pour effectuer les calculs.</p></noscript>
     </main>
   </div>
-  <footer class="wrap footer"><span>Mon Saint Jean · v0.1.0</span><span>Un projet libre de <strong>Thoane</strong> · <a href="https://github.com/Thoane-de-Thierache/Mon-Saint-Jean">Code source GPL v3</a></span></footer>
+  <footer class="wrap footer"><span>Mon Saint Jean · v0.1.1</span><span>Un projet libre de <strong>Thoane</strong> · <a href="https://github.com/Thoane-de-Thierache/Mon-Saint-Jean">Code source GPL v3</a></span></footer>
   <dialog id="install-dialog">
     <form method="dialog">
       <button class="close" value="close" aria-label="Fermer">×</button>

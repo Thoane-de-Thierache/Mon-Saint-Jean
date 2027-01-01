@@ -1,4 +1,4 @@
-# Conventions de mesure et hypothèses (0.1.0)
+# Conventions de mesure et hypothèses (0.1.1)
 
 Les facteurs sont explicitement définis dans `src/calculs.mjs`, en millimètres.
 Les calculs conservent leur précision numérique et arrondissent uniquement l'affichage.
@@ -28,3 +28,6 @@ Pas entre les lignes : C + B. On ne compte aucun blanc de tête ni de pied. Calc
 ## Composteur
 Blanc disponible = justification − longueur occupée, où longueur occupée exclut uniquement les espaces à répartir.
 Le blanc idéal par espace est le blanc disponible divisé par le nombre d'espaces. Pour la répartition à un pas fixé, le nombre de pas entiers disponibles est réparti aussi régulièrement que possible. Le reste inférieur au pas est affiché séparément. Cela ne garantit pas la disponibilité physique des espaces en casse et ne prend pas en compte la lisibilité ou la qualité du blanc.
+
+## Sur un coin de feuille — répartition en colonnes
+À largeur de colonne, corps et interlignage constants, la longueur linéaire cumulée du texte constitue une approximation de la quantité à composer. Pour N colonnes de départ de hauteur H, le total est N × H ; si la dernière a une hauteur h inférieure, le total est (N − 1) × H + h. La hauteur moyenne dans M colonnes est le total divisé par M. La mesure doit correspondre au texte, sans titres ou éléments non redistribués. Le résultat ne tient pas compte des coupures de lignes ou de paragraphes ni d'éventuelles différences de justification.

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-const VERSION = 'mon-saint-jean-0.1.0';
+const VERSION = 'mon-saint-jean-0.1.1';
 const FILES = ['./','./index.html','./style.css','./src/app.mjs','./src/calculs.mjs','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(VERSION).then(cache => cache.addAll(FILES)));

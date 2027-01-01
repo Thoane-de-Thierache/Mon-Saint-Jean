@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#292725">
+  <meta name="description" content="La trousse numérique libre du typographe traditionnel. Convertissez, calculez et composez au plomb.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <title>Mon Saint Jean — Trousse du typographe</title>
+  <script type="module" src="./src/app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+  <header class="masthead">
+    <div class="wrap header-inner">
+      <a class="brand" href="#typometre" aria-label="Mon Saint Jean, accueil">
+        <img src="./icons/icon-192.png" alt="" width="50" height="50">
+        <span><span class="brand-name">Mon Saint Jean</span><span class="brand-caption">La trousse numérique du typographe</span></span>
+      </a>
+      <div class="header-actions">
+        <button id="theme" class="icon-button" type="button" aria-label="Changer le thème" title="Changer le thème"><span aria-hidden="true">◐</span></button>
+        <button id="install" class="install" type="button">Installer</button>
+      </div>
+    </div>
+  </header>
+  <div class="wrap body-layout">
+    <aside class="tools" aria-label="Outils">
+      <nav class="tool-nav" aria-label="Choisir un outil">
+        <a href="#typometre" data-tool="typometre" aria-current="page"><span class="nav-mark" aria-hidden="true">↔</span><span>Typomètre</span></a>
+        <a href="#calculatrice" data-tool="calculatrice"><span class="nav-mark" aria-hidden="true">±</span><span>Calculatrice</span></a>
+        <a href="#galee" data-tool="galee"><span class="nav-mark" aria-hidden="true">≡</span><span>Galée</span></a>
+        <a href="#composteur" data-tool="composteur"><span class="nav-mark" aria-hidden="true">↦</span><span>Composteur</span></a>
+      </nav>
+      <div class="aside-note">
+        <span class="status" id="network-status">En ligne</span>
+        <p>Les calculs sont effectués sur cet appareil.</p>
+      </div>
+    </aside>
+    <main id="main">
+      <section id="typometre" class="tool-panel">
+        <header class="panel-header"><div><p class="eyebrow">Mesures</p><h1>Le typomètre</h1><p>Convertir entre les systèmes de mesure typographique.</p></div></header>
+        <form class="input-card" id="convert-form">
+          <div class="fields two">
+            <label for="convert-value">Mesure<input id="convert-value" inputmode="decimal" value="12" autocomplete="off"></label>
+            <label for="convert-unit">Unité<select id="convert-unit" data-units data-default="dd"></select></label>
+          </div>
+          <p class="hint" id="convert-hint" hidden>Notation composée : 15:7 signifie 15 unités et 7 points.</p>
+          <p class="error" id="convert-error" role="status" hidden></p>
+        </form>
+        <div class="results" id="convert-results" aria-live="polite"></div>
+        <details class="reference"><summary>Conventions de mesure</summary>
+          <ul><li>Didot : 1 point = 1/2 660 m, soit environ 0,37594 mm ; 1 cicéro = 12 points.</li><li>Pica historique : 1 point = 0,013837 pouce ; 1 pica = 12 points.</li><li>PAO / DTP : 1 point = 1/72 pouce ; 1 pica = 1/6 pouce.</li><li>1 pouce = 25,4 mm exactement.</li></ul>
+          <p>Les caractères et instruments anciens peuvent suivre d'autres conventions. Vérifiez leur mesure physique avant un calage précis.</p>
+        </details>
+      </section>
+      <section id="calculatrice" class="tool-panel" hidden>
+        <header class="panel-header"><div><p class="eyebrow">Opérations</p><h1>La calculatrice</h1><p>Additionner ou soustraire des longueurs même si leurs unités diffèrent ; multiplier ou diviser par un nombre.</p></div></header>
+        <form class="input-card" id="calc-form">
+          <div class="fields two">
+            <label for="calc-a">Première mesure<input id="calc-a" inputmode="decimal" value="10"></label>
+            <label for="calc-au">Unité<select id="calc-au" data-units data-default="cc"></select></label>
+          </div>
+          <fieldset class="operations"><legend>Opération</legend>
+            <div class="operation-grid">
+              <label><input type="radio" name="op" value="+" checked><span aria-label="Addition">+</span></label>
+              <label><input type="radio" name="op" value="-"><span aria-label="Soustraction">−</span></label>
+              <label><input type="radio" name="op" value="*"><span aria-label="Multiplication">×</span></label>
+              <label><input type="radio" name="op" value="/"><span aria-label="Division">÷</span></label>
+            </div>
+          </fieldset>
+          <div class="fields two">
+            <label for="calc-b"><span id="calc-b-label">Seconde mesure</span><input id="calc-b" inputmode="decimal" value="6"></label>
+            <label id="calc-bu-label" for="calc-bu">Unité<select id="calc-bu" data-units data-default="dd"></select></label>
+          </div>
+          <label for="calc-out">Résultat en<select id="calc-out" data-units data-default="cc"></select></label>
+          <p class="hint">Pour une mesure exprimée en cicéros ou picas : 15:7 = 15 unités et 7 points.</p>
+          <p id="calc-error" class="error" role="status" hidden></p>
+        </form>
+        <div class="primary-result" id="calc-result" aria-live="polite"></div>
+      </section>
+      <section id="galee" class="tool-panel" hidden>
+        <header class="panel-header"><div><p class="eyebrow">Composition verticale</p><h1>La galée</h1><p>Calculer la hauteur d'une composition ou le nombre de lignes qu'elle peut contenir.</p></div></header>
+        <form id="galley-form" class="input-card">
+          <fieldset class="mode"><legend>Calculer</legend>
+            <div class="mode-grid">
+              <label><input type="radio" name="galley-mode" value="height" checked><span>Hauteur</span></label>
+              <label><input type="radio" name="galley-mode" value="lines"><span>Nombre de lignes</span></label>
+            </div>
+          </fieldset>
+          <label for="galley-unit">Unité des mesures<select id="galley-unit" data-units data-default="dd"></select></label>
+          <div class="fields two">
+            <label for="galley-body">Corps<input id="galley-body" inputmode="decimal" value="12"></label>
+            <label for="galley-blank">Blanc entre lignes<input id="galley-blank" inputmode="decimal" value="2"></label>
+          </div>
+          <label id="galley-lines-label" for="galley-lines">Nombre de lignes<input id="galley-lines" inputmode="numeric" value="20"></label>
+          <label id="galley-height-label" for="galley-height" hidden>Hauteur disponible<input id="galley-height" inputmode="decimal" value="280"></label>
+          <label for="galley-output">Résultat en<select id="galley-output" data-units data-default="cc"></select></label>
+          <p class="hint">Le blanc est placé entre les lignes : aucun blanc ajouté avant la première ni après la dernière.</p>
+          <p class="error" id="galley-error" role="status" hidden></p>
+        </form>
+        <div class="primary-result" id="galley-result" aria-live="polite"></div>
+        <details class="reference"><summary>Formule et limites</summary><p>Hauteur = nombre de lignes × corps + (nombre de lignes − 1) × blanc. Le calcul concerne la hauteur du bloc de composition, pas celle des marques d'encre. Les interlignes supplémentaires en tête et en pied sont à ajouter séparément.</p></details>
+      </section>
+      <section id="composteur" class="tool-panel" hidden>
+        <header class="panel-header"><div><p class="eyebrow">Composition horizontale</p><h1>Le composteur</h1><p>Répartir le blanc restant d'une ligne composée entre ses espaces.</p></div></header>
+        <form id="justify-form" class="input-card">
+          <label for="justify-unit">Unité des longueurs<select id="justify-unit" data-units data-default="dd"></select></label>
+          <div class="fields two">
+            <label for="justify-target">Justification<input id="justify-target" inputmode="decimal" value="120"></label>
+            <label for="justify-occupied">Longueur occupée sans les espaces<input id="justify-occupied" inputmode="decimal" value="94"></label>
+          </div>
+          <div class="fields two">
+            <label for="justify-gaps">Espaces à remplir<input id="justify-gaps" inputmode="numeric" value="6"></label>
+            <label for="justify-step">Pas de réglage<select id="justify-step">
+              <option value="1">1 point</option><option value="0.5">½ point</option><option value="0.25">¼ de point</option>
+            </select></label>
+          </div>
+          <label for="justify-point">Système des espaces<select id="justify-point"><option value="dd">Point Didot</option><option value="uspt">Point anglo-américain</option><option value="pt">Point DTP</option></select></label>
+          <p class="hint" id="justify-system"></p>
+          <p class="error" id="justify-error" role="status" hidden></p>
+        </form>
+        <div class="primary-result" id="justify-result" aria-live="polite"></div>
+        <details class="reference"><summary>Comment utiliser le résultat ?</summary><p>Mesurez les caractères et les blancs déjà fixés, sans compter les espaces à répartir. Le calcul indique des combinaisons de largeurs théoriques selon votre pas de réglage. Vérifiez que vous disposez des espaces correspondantes et contrôlez le serrage au composteur. En cas de manque de blanc, changez la composition.</p></details>
+      </section>
+      <noscript><p class="error">Activez JavaScript dans votre navigateur pour effectuer les calculs.</p></noscript>
+    </main>
+  </div>
+  <footer class="wrap footer"><span>Mon Saint Jean · v0.1.0</span><span>Un projet libre de <strong>Thoane</strong> · <a href="https://github.com/Thoane-de-Thierache/Mon-Saint-Jean">Code source GPL v3</a></span></footer>
+  <dialog id="install-dialog">
+    <form method="dialog">
+      <button class="close" value="close" aria-label="Fermer">×</button>
+      <h2>Installer Mon Saint Jean</h2>
+      <p><strong>Android :</strong> ouvrez le menu de Chrome, puis « Installer l'application » ou « Ajouter à l'écran d'accueil ».</p>
+      <p><strong>iPhone :</strong> dans Safari, utilisez le menu Partager puis « Sur l'écran d'accueil ».</p>
+      <p>Après un premier chargement réussi, l'application peut être utilisée sans connexion.</p>
+      <button value="close" class="solid">Fermer</button>
+    </form>
+  </dialog>
+</body>
+</html>

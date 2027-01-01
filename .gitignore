@@ -1,0 +1,7 @@
+# Fichiers locaux de développement
+node_modules/
+.DS_Store
+__pycache__/
+test-results/
+playwright-report/
+*.log
